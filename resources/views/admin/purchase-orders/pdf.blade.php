@@ -161,6 +161,9 @@
     $base64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
 
     $fmtDate = \Carbon\Carbon::parse($purchaseOrder->tanggal)->locale('id')->translatedFormat('d F Y');
+
+    $tampilkanRingkasan = $purchaseOrder->tampilkan_harga
+        && ((float) $purchaseOrder->total_dp > 0 || (float) $purchaseOrder->ppn > 0);
 @endphp
 
 <!-- Header / Kop Surat -->
@@ -276,7 +279,7 @@
         </tbody>
 </table>
 
-@if($purchaseOrder->tampilkan_harga)
+@if($tampilkanRingkasan)
 <div style="margin-bottom: 15px;">
     <table style="width: 100%; border-collapse: collapse; margin-bottom: 8px;">
         <tr>
