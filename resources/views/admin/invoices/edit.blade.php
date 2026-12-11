@@ -25,7 +25,12 @@
                     <input type="date" name="tanggal" class="form-control @error('tanggal') is-invalid @enderror" value="{{ old('tanggal', $invoice->tanggal) }}" required>
                     @error('tanggal')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-5">
+                    <label class="form-label">Nomor Invoice <span class="text-danger">*</span></label>
+                    <input type="text" name="nomor_invoice" class="form-control @error('nomor_invoice') is-invalid @enderror" value="{{ old('nomor_invoice', $invoice->nomor_invoice) }}" placeholder="000/INV/PIB-JMB/I/2026" required>
+                    @error('nomor_invoice')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
+                <div class="col-md-4">
                     <label class="form-label">Pilih Customer <span class="text-danger">*</span></label>
                     <select name="customer_id" class="form-select @error('customer_id') is-invalid @enderror" required onchange="if(this.value==='__add__'){ window.open('{{ route('customers.create') }}','_blank'); this.value=''; }">
                         <option value="">-- Pilih Customer --</option>
@@ -38,7 +43,6 @@
                     </select>
                     @error('customer_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
-                <div class="col-md-4"></div>
             </div>
 
             <hr>

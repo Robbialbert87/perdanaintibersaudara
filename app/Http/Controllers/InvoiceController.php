@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class InvoiceController extends Controller
 {
@@ -174,8 +175,14 @@ class InvoiceController extends Controller
 
     public function update(Request $request, string $id)
     {
-        $request->validate([
+        $invoice = Invoice::findOrFail($id);
+
+        $nomorInput = trim((string) $request->input('nomor_invoice', ''));
+        $nomorBerubah = $nomorInput !== '' && $nomorInput !== $invoice->nomor_invoice;
+
+        $rules = [
             'tanggal' => 'required|date',
+            'nomor_invoice' => 'required|string|max:255',
             'customer_id' => 'required|exists:customers,id',
             'catatan' => 'nullable|string',
             'kata_penutup' => 'nullable|string',
@@ -188,7 +195,18 @@ class InvoiceController extends Controller
             'items.*.satuan' => 'nullable|string|max:50',
             'items.*.harga_satuan' => 'required',
             'items.*.subtotal' => 'nullable',
-        ]);
+        ];
+
+        if ($nomorBerubah) {
+            $rules['nomor_invoice'] = [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('invoices', 'nomor_invoice')->ignore($invoice->id),
+            ];
+        }
+
+        $request->validate($rules);
 
         $total = 0;
         $itemsData = [];
@@ -211,8 +229,6 @@ class InvoiceController extends Controller
             ];
         }
 
-        $invoice = Invoice::findOrFail($id);
-
         $dataUpdate = [
             'tanggal' => $request->tanggal,
             'customer_id' => $request->customer_id,
@@ -221,7 +237,9 @@ class InvoiceController extends Controller
             'ppn_active' => $request->boolean('ppn_active'),
         ];
 
-        if ($request->tanggal !== $invoice->tanggal->format('Y-m-d')) {
+        if ($nomorBerubah) {
+            $dataUpdate['nomor_invoice'] = $nomorInput;
+        } elseif ($request->tanggal !== $invoice->tanggal->format('Y-m-d')) {
             $dataUpdate['nomor_invoice'] = $this->generateNomorInvoice($request->tanggal, $invoice->id);
         }
 
