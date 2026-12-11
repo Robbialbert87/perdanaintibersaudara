@@ -28,3 +28,5 @@ yarn-error.log
 /.vscode
 /.zed
 /public/*.pdf
+/~/.config/opencode/
+/storage/framework/lsp-*.php

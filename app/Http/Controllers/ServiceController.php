@@ -95,7 +95,7 @@ class ServiceController extends Controller
             'active_videos' => 'nullable|array',
             'active_videos.*' => 'string',
             'images' => 'nullable|array|max:15',
-            'images.*' => 'image|max:5120',
+            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
             'videos' => 'nullable|array|max:3',
             'videos.*' => 'mimes:mp4,avi,mov,mkv,webm,flv,wmv|max:102400',
         ]);

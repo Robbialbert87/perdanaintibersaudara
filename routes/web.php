@@ -60,13 +60,15 @@ Route::get('/contact', function () {
     return view('style.contact');
 })->name('contact.page');
 
-Route::get('/verify/{token}', [VerifyController::class, 'show'])->name('verify.invoice');
-Route::get('/verify-quotation/{token}', [VerifyController::class, 'showQuotation'])->name('verify.quotation');
-Route::get('/verify-purchase-order/{token}', [VerifyController::class, 'showPurchaseOrder'])->name('verify.purchase_order');
-Route::get('/verify-warranty-card/{token}', [VerifyController::class, 'showWarrantyCard'])->name('verify.warranty_card');
-Route::get('/verify-berita-acara/{token}', [VerifyController::class, 'showBeritaAcara'])->name('verify.berita_acara');
-Route::get('/verify-kwitansi/{token}', [VerifyController::class, 'showKwitansi'])->name('verify.kwitansi');
-Route::get('/verify-surat/{token}', [VerifyController::class, 'showSurat'])->name('verify.surat');
+Route::middleware('throttle:60,1')->group(function () {
+    Route::get('/verify/{token}', [VerifyController::class, 'show'])->name('verify.invoice');
+    Route::get('/verify-quotation/{token}', [VerifyController::class, 'showQuotation'])->name('verify.quotation');
+    Route::get('/verify-purchase-order/{token}', [VerifyController::class, 'showPurchaseOrder'])->name('verify.purchase_order');
+    Route::get('/verify-warranty-card/{token}', [VerifyController::class, 'showWarrantyCard'])->name('verify.warranty_card');
+    Route::get('/verify-berita-acara/{token}', [VerifyController::class, 'showBeritaAcara'])->name('verify.berita_acara');
+    Route::get('/verify-kwitansi/{token}', [VerifyController::class, 'showKwitansi'])->name('verify.kwitansi');
+    Route::get('/verify-surat/{token}', [VerifyController::class, 'showSurat'])->name('verify.surat');
+});
 Route::get('/produk/{id}', function ($id) {
     $product = Product::findOrFail($id);
 

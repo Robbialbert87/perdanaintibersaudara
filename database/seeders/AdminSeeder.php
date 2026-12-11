@@ -13,11 +13,20 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
-        User::firstOrCreate(
+        $password = config('app.admin_password');
+
+        if (! $password) {
+            $this->command?->warn('ADMIN_PASSWORD belum diset. AdminSeeder dilewati.');
+
+            return;
+        }
+
+        User::updateOrCreate(
             ['email' => 'admin@pib.com'],
             [
                 'name' => 'Super Admin',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make($password),
+                'role' => 'admin',
             ]
         );
     }

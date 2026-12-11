@@ -5,6 +5,12 @@
 
     RewriteEngine On
 
+    # Blokir akses ke file tersembunyi (.env, .git, dll), kecuali .well-known
+    RewriteRule (^|/)\.(?!well-known) - [F,L]
+
+    # Blokir eksekusi PHP dari folder upload publik
+    RewriteRule ^storage/.*\.(php|phtml|phar|php[0-9])$ - [F,L,NC]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -54,6 +60,10 @@
 </IfModule>
 
 <IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
     <FilesMatch "\.(webp|avif|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|otf)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
