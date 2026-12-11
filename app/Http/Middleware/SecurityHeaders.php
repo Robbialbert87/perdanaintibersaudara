@@ -30,7 +30,8 @@ class SecurityHeaders
             }
         }
 
-        if ($request->isSecure()) {
+        // Tetap kirim HSTS di production meski TLS diterminasi oleh reverse proxy.
+        if ($request->isSecure() || app()->isProduction()) {
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }
 
