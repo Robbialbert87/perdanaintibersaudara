@@ -17,6 +17,8 @@ return [
 
     'admin_password' => env('ADMIN_PASSWORD'),
 
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

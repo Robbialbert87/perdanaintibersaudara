@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Carbon\CarbonImmutable;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
@@ -25,10 +26,29 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureTrustedProxies();
 
         if ($this->app->isProduction()) {
             URL::forceScheme('https');
         }
+    }
+
+    /**
+     * Percayai reverse proxy hanya jika dikonfigurasi lewat TRUSTED_PROXIES.
+     */
+    protected function configureTrustedProxies(): void
+    {
+        $proxies = config('app.trusted_proxies');
+
+        if (! $proxies) {
+            return;
+        }
+
+        TrustProxies::at(
+            is_array($proxies)
+                ? $proxies
+                : array_map('trim', explode(',', (string) $proxies)),
+        );
     }
 
     /**
